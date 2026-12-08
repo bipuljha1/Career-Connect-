@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Portal — Freshers, Telecalling & Sales Hiring</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tab-active { background-color: #4f46e5; color: #ffffff; }
+    .tab-inactive { background-color: #f1f5f9; color: #475569; }
+    .tab-inactive:hover { background-color: #e2e8f0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all">
+    <div class="flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+          <i data-lucide="briefcase" class="h-5 w-5"></i>
+        </div>
+        <div class="truncate">
+          <span id="brandNameDisplay" class="block truncate text-base font-bold tracking-tight text-slate-900">Career Connect Official</span>
+          <span class="block text-[11px] font-medium text-emerald-600">Direct Hiring · Zero Fees</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <a href="#roles" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600">Open Roles</a>
+        <a href="#apply" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700 transition">Apply Now</a>
+        <button id="viewToggleBtn" type="button" class="hidden items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition">
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+          <span id="viewToggleLabel">HR Leads</span>
+          <span id="leadCountBadge" class="ml-0.5 rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CANDIDATE VIEW -->
+  <main id="candidateView">
+    <!-- Hero Section -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-600 text-white">
+      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-50 backdrop-blur">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Actively Hiring Across India
+          </div>
+          <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-tight">
+            Freshers, Telecalling &amp; Sales Jobs — Apply in 60 Seconds
+          </h1>
+          <p class="mt-4 text-base text-indigo-100 sm:text-lg leading-relaxed">
+            Apni details submit karein aur direct HR screening call paayein. Koi registration ya consultancy fee nahi hai.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#apply" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-md hover:bg-indigo-50 transition">
+              Apply Now
+              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+            <a href="#roles" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition">
+              View Open Roles
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2.5">
+              <i data-lucide="shield-check" class="h-4 w-4 text-emerald-300 shrink-0"></i>
+              <span>100% Free Application</span>
+            </div>
+            <div class="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2.5">
+              <i data-lucide="phone-call" class="h-4 w-4 text-emerald-300 shrink-0"></i>
+              <span>24-Hr HR Call Back</span>
+            </div>
+            <div class="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2.5">
+              <i data-lucide="indian-rupee" class="h-4 w-4 text-emerald-300 shrink-0"></i>
+              <span>Fixed Salary + Incentives</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Roles Section -->
+    <section id="roles" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">Open Positions</h2>
+          <p class="mt-1 text-sm text-slate-600">Apni pasand ka role select karein — form automatically pre-fill ho jayega.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter roles">
+          <button type="button" data-filter="all" class="role-filter-btn tab-active rounded-full px-3.5 py-1.5 text-xs font-semibold transition">All Roles</button>
+          <button type="button" data-filter="Freshers" class="role-filter-btn tab-inactive rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Freshers</button>
+          <button type="button" data-filter="Telecalling" class="role-filter-btn tab-inactive rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Telecalling</button>
+          <button type="button" data-filter="Sales" class="role-filter-btn tab-inactive rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Sales</button>
+          <button type="button" data-filter="Support" class="role-filter-btn tab-inactive rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Support</button>
+          <button type="button" data-filter="Walk-In" class="role-filter-btn tab-inactive rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Walk-In</button>
+        </div>
+      </div>
+
+      <div id="rolesGrid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- Role cards rendered by JS -->
+      </div>
+
+      <!-- Walk-In Interview Venue Card -->
+      <div class="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <i data-lucide="map-pin" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">WALK-IN INTERVIEW VENUE</span>
+              <h3 class="mt-1 text-sm font-bold text-slate-900">Callflex Corporation Pvt. Ltd.</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-700">
+                1st Floor, Shree Chambers, Behind Infra Market, Near Old Labour Office, Old Mumbai-Pune Highway, Wakadewadi, Pune – 411005
+              </p>
+            </div>
+          </div>
+          <a href="#apply" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition">
+            Book Walk-In Slot
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Hiring Process -->
+    <section class="border-y border-slate-200 bg-white">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div class="flex items-start gap-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">1</div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Fill Short Form</h3>
+              <p class="mt-0.5 text-xs text-slate-600">Basic details aur apna role select karein (sirf 1 minute).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">2</div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">HR Screening Call</h3>
+              <p class="mt-0.5 text-xs text-slate-600">24 ghante mein hamari HR team aapko call ya WhatsApp karegi.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">3</div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Interview &amp; Offer</h3>
+              <p class="mt-0.5 text-xs text-slate-600">Online ya walk-in interview clear karke turant join karein.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section id="apply" class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <div class="mb-6">
+          <span class="inline-block rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">Quick Apply Form</span>
+          <h2 class="mt-2 text-2xl font-bold text-slate-900">Submit Your Application</h2>
+          <p class="mt-1 text-sm text-slate-600">Sahi phone number aur city bharein taaki HR aapse jaldi connect kar sake.</p>
+        </div>
+
+        <!-- Success Card (Hidden until submit) -->
+        <div id="successBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">
+          <div class="flex items-start gap-3">
+            <i data-lucide="check-circle" class="h-6 w-6 text-emerald-600 shrink-0 mt-0.5"></i>
+            <div class="flex-1">
+              <h3 class="text-base font-bold">Application Successfully Submitted!</h3>
+              <p class="mt-1 text-sm text-emerald-800">
+                Dhanyavaad <span id="submittedName" class="font-semibold"></span>! Aapki application <span id="submittedRole" class="font-semibold"></span> role ke liye receive ho gayi hai.
+              </p>
+              <p class="mt-2 text-xs font-medium text-emerald-700">
+                Reference ID: <span id="submittedRef" class="font-mono font-bold"></span>
+                <span id="emailDeliveryNote" class="ml-2 text-emerald-800"></span>
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2.5">
+                <button id="applyAnotherBtn" type="button" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition">
+                  Submit Another Response
+                </button>
+                <a id="whatsappConfirmLink" href="#apply" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition">
+                  <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                  Message HR on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="applyForm" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="fullName" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+              <input id="fullName" name="fullName" type="text" required placeholder="e.g. Rahul Sharma"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              <p id="err-fullName" class="mt-1 hidden text-xs text-rose-600">Apna poora naam likhein.</p>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp / Mobile Number *</label>
+              <input id="phone" name="phone" type="tel" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile number"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              <p id="err-phone" class="mt-1 hidden text-xs text-rose-600">Sahi 10-digit mobile number daalein.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="city" class="block text-xs font-semibold text-slate-700 mb-1.5">Current City / Location *</label>
+              <input id="city" name="city" type="text" required placeholder="e.g. Pune, Delhi, Bengaluru"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              <p id="err-city" class="mt-1 hidden text-xs text-rose-600">Apni city ka naam likhein.</p>
+            </div>
+
+            <div>
+              <label for="roleSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Role Applying For *</label>
+              <select id="roleSelect" name="role" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <option value="Freshers - Back Office / Operations">Freshers — Back Office / Operations</option>
+                <option value="Telecaller / Telesales Executive">Telecaller / Telesales Executive</option>
+                <option value="Field / Inside Sales Executive">Field / Inside Sales Executive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="experience" class="block text-xs font-semibold text-slate-700 mb-1.5">Experience *</label>
+              <select id="experience" name="experience"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <option value="Fresher (0 Years)">Fresher (0 Years)</option>
+                <option value="6 Months - 1 Year">6 Months – 1 Year</option>
+                <option value="1 - 3 Years">1 – 3 Years</option>
+                <option value="3+ Years">3+ Years</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="qualification" class="block text-xs font-semibold text-slate-700 mb-1.5">Highest Qualification</label>
+              <select id="qualification" name="qualification"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <option value="12th Pass">12th Pass</option>
+                <option value="Graduate" selected>Graduate</option>
+                <option value="Post-Graduate">Post-Graduate</option>
+                <option value="Diploma / ITI">Diploma / ITI</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="joining" class="block text-xs font-semibold text-slate-700 mb-1.5">Joining Availability</label>
+              <select id="joining" name="joining"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <option value="Immediate">Immediate</option>
+                <option value="Within 15 Days">Within 15 Days</option>
+                <option value="Within 30 Days">Within 30 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold text-slate-700 mb-2">Languages You Can Speak</span>
+            <div class="flex flex-wrap gap-2.5">
+              <label class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100">
+                <input type="checkbox" name="languages" value="Hindi" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                Hindi
+              </label>
+              <label class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100">
+                <input type="checkbox" name="languages" value="English" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                English
+              </label>
+              <label class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100">
+                <input type="checkbox" name="languages" value="Marathi" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                Marathi
+              </label>
+              <label class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-100">
+                <input type="checkbox" name="languages" value="Other Regional" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                Other Regional
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="resumeFile" class="block text-xs font-semibold text-slate-700 mb-1.5">Resume / CV (Optional)</label>
+            <input id="resumeFile" name="resumeFile" type="file" accept=".pdf,.doc,.docx"
+              class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100" />
+          </div>
+
+          <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
+            <span>Submit Application</span>
+            <i data-lucide="send" class="h-4 w-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- HR RECRUITER LEADS DASHBOARD VIEW -->
+  <section id="recruiterView" class="hidden mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">HR Recruiter Leads Dashboard</h1>
+        <p class="mt-1 text-sm text-slate-600">Yahan saare submitted candidates ki details aur CSV export milta hai.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition">
+          <i data-lucide="download" class="h-4 w-4"></i>
+          Export CSV
+        </button>
+        <button id="backToFormBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i>
+          Candidate View
+        </button>
+      </div>
+    </div>
+
+    <!-- Recruiter Customization Bar -->
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Page Branding Settings</h2>
+      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
+        <div>
+          <label for="brandNameInput" class="block text-xs font-medium text-slate-700 mb-1">Company / HR Brand Name</label>
+          <input id="brandNameInput" type="text" value="Career Connect Official"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="sheetWebhookInput" class="block text-xs font-medium text-slate-700 mb-1">Google Sheet Webhook URL</label>
+          <input id="sheetWebhookInput" type="url" placeholder="https://script.google.com/macros/s/..."
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="hrWhatsappInput" class="block text-xs font-medium text-slate-700 mb-1">HR WhatsApp Number (with 91)</label>
+          <input id="hrWhatsappInput" type="text" placeholder="e.g. 919876543210"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div class="flex items-end">
+          <button id="saveSettingsBtn" type="button" class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition">
+            Save Branding
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add New Job Role -->
+    <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Add New Job Role</h2>
+      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
+        <input id="newJobTitle" type="text" placeholder="Job Title (e.g. HR Recruiter)"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        <input id="newJobSalary" type="text" placeholder="Salary (e.g. ₹18,000 - ₹25,000)"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        <input id="newJobShift" type="text" placeholder="Shift (e.g. Day Shift · Full Time)"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none" />
+        <button id="addJobBtn" type="button" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-600 transition">
+          + Add Job
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-lead-filter="all" class="lead-filter-btn tab-active rounded-lg px-3 py-1.5 text-xs font-semibold">All</button>
+        <button type="button" data-lead-filter="New" class="lead-filter-btn tab-inactive rounded-lg px-3 py-1.5 text-xs font-semibold">New</button>
+        <button type="button" data-lead-filter="Shortlisted" class="lead-filter-btn tab-inactive rounded-lg px-3 py-1.5 text-xs font-semibold">Shortlisted</button>
+        <button type="button" data-lead-filter="Called" class="lead-filter-btn tab-inactive rounded-lg px-3 py-1.5 text-xs font-semibold">Called</button>
+      </div>
+      <input id="leadSearchInput" type="search" placeholder="Search name, city, or phone..."
+        class="w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-500 focus:outline-none" />
+    </div>
+
+    <!-- Leads List -->
+    <div id="leadsContainer" class="mt-4 space-y-3">
+      <!-- Leads rendered by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <p><span id="footerBrand">Career Connect Official</span> · Walk-In &amp; Direct Recruitment Portal · Pune</p>
+  </footer>
+
+  <script>
+    const ROLES = [
+      {
+        id: 'collection-walkin',
+        category: 'Walk-In',
+        title: 'Collection Executive / Collection Associate (Walk-In)',
+        salary: 'Walk-In Interview · Pune',
+        shift: 'Wakadewadi, Pune – 411005',
+        skills: ['Freshers & Experienced (0–2 Yrs)', 'Qualification: 12th Pass / Graduate', 'Venue: 1st Floor, Shree Chambers, Wakadewadi'],
+        badgeClass: 'bg-rose-50 text-rose-700'
+      },
+      {
+        id: 'freshers',
+        category: 'Freshers',
+        title: 'Freshers - Back Office / Operations',
+        salary: '₹15,000 – ₹22,000 / month',
+        shift: 'Day Shift · Full Time',
+        skills: ['12th Pass / Graduate', 'Basic Computer / Excel', 'Good Learning Attitude'],
+        badgeClass: 'bg-emerald-50 text-emerald-700'
+      },
+      {
+        id: 'telecalling',
+        category: 'Telecalling',
+        title: 'Telecaller / Telesales Executive',
+        salary: '₹16,000 – ₹25,000 + Incentives',
+        shift: 'Day Shift · Fixed + Bonus',
+        skills: ['0–2 Yrs Experience', 'Hindi / English / Regional', 'Confident Calling Skills'],
+        badgeClass: 'bg-indigo-50 text-indigo-700'
+      },
+      {
+        id: 'sales',
+        category: 'Sales',
+        title: 'Field / Inside Sales Executive',
+        salary: '₹20,000 – ₹35,000 + Incentives',
+        shift: 'Full Time · Travel Allowance',
+        skills: ['0–3 Yrs Sales Exp', 'Target & Lead Conversion', 'Client Relationship'],
+        badgeClass: 'bg-amber-50 text-amber-700'
+      },
+      {
+        id: 'support',
+        category: 'Support',
+        title: 'Customer Support / CRM Executive',
+        salary: '₹16,000 – ₹24,000 / month',
+        shift: 'Day Shift · Full Time',
+        skills: ['Freshers / 0–2 Yrs Exp', 'Good Communication', 'Customer Query Handling'],
+        badgeClass: 'bg-sky-50 text-sky-700'
+      }
+    ];
+
+    const SAMPLE_LEADS = [
+      {
+        id: 'REF-1001',
+        name: 'Sample Candidate (Demo)',
+        phone: '9876543210',
+        city: 'Pune',
+        role: 'Telecaller / Telesales Executive',
+        experience: 'Fresher (0 Years)',
+        qualification: 'Graduate',
+        joining: 'Immediate',
+        languages: ['Hindi', 'English'],
+        resume: 'Not attached',
+        status: 'New',
+        createdAt: 'Sample Lead'
+      }
+    ];
+
+    let state = {
+      view: 'candidate',
+      roleFilter: 'all',
+      leadFilter: 'all',
+      leadSearch: '',
+      brandName: 'Career Connect Official',
+      sheetWebhookUrl: 'https://script.google.com/macros/s/AKfycby-eVwDLbO2_Y5gC_P3y0iQIWRFb2yo0Dg_z4DOJUVW8PSyD8UJAUDG4AXTTizmO3P7AA/exec',
+      hrWhatsapp: '916207700672',
+      roles: [...ROLES],
+      leads: []
+    };
+
+    function loadState() {
+      try {
+        const savedLeads = localStorage.getItem('hr_portal_leads_v1');
+        const savedSettings = localStorage.getItem('hr_portal_settings_v7');
+        const savedRoles = localStorage.getItem('hr_portal_roles_v2');
+        state.leads = savedLeads ? JSON.parse(savedLeads) : [...SAMPLE_LEADS];
+        state.roles = savedRoles ? JSON.parse(savedRoles) : [...ROLES];
+        if (savedSettings) {
+          const parsed = JSON.parse(savedSettings);
+          state.brandName = parsed.brandName || 'Career Connect Official';
+          state.sheetWebhookUrl = parsed.sheetWebhookUrl || 'https://script.google.com/macros/s/AKfycby-eVwDLbO2_Y5gC_P3y0iQIWRFb2yo0Dg_z4DOJUVW8PSyD8UJAUDG4AXTTizmO3P7AA/exec';
+          state.hrWhatsapp = parsed.hrWhatsapp || '916207700672';
+        }
+      } catch (e) {
+        state.leads = [...SAMPLE_LEADS];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('hr_portal_leads_v1', JSON.stringify(state.leads));
+        localStorage.setItem('hr_portal_roles_v2', JSON.stringify(state.roles));
+        localStorage.setItem('hr_portal_settings_v7', JSON.stringify({
+          brandName: state.brandName,
+          sheetWebhookUrl: state.sheetWebhookUrl,
+          hrWhatsapp: state.hrWhatsapp
+        }));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function renderBranding() {
+      document.getElementById('brandNameDisplay').textContent = state.brandName;
+      document.getElementById('footerBrand').textContent = state.brandName;
+      document.getElementById('brandNameInput').value = state.brandName;
+      document.getElementById('sheetWebhookInput').value = state.sheetWebhookUrl;
+      document.getElementById('hrWhatsappInput').value = state.hrWhatsapp;
+      document.getElementById('leadCountBadge').textContent = state.leads.length;
+    }
+
+    function renderRoles() {
+      const grid = document.getElementById('rolesGrid');
+      const roleSelect = document.getElementById('roleSelect');
+      const prevVal = roleSelect.value;
+      roleSelect.innerHTML = state.roles.map(r => `<option value="${r.title}">${r.title}</option>`).join('');
+      if (state.roles.some(r => r.title === prevVal)) roleSelect.value = prevVal;
+
+      const filtered = state.roleFilter === 'all'
+        ? state.roles
+        : state.roles.filter(r => r.category === state.roleFilter);
+
+      grid.innerHTML = filtered.map(role => `
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 transition">
+          <div>
+            <span class="inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold ${role.badgeClass}">
+              ${role.category}
+            </span>
+            <h3 class="mt-3 text-base font-bold text-slate-900">${role.title}</h3>
+            <p class="mt-1.5 text-sm font-semibold text-indigo-600">${role.salary}</p>
+            <p class="mt-0.5 text-xs text-slate-500">${role.shift}</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-600">
+              ${role.skills.map(s => `
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600 shrink-0"></i>
+                  <span>${s}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <button type="button" data-apply-role="${role.title}"
+            class="apply-role-btn mt-5 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-600 transition">
+            Apply for this Role
+          </button>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.apply-role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const roleTitle = btn.getAttribute('data-apply-role');
+          document.getElementById('roleSelect').value = roleTitle;
+          document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('fullName').focus();
+          showToast('Role selected: ' + roleTitle);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderLeads() {
+      const container = document.getElementById('leadsContainer');
+      const query = state.leadSearch.trim().toLowerCase();
+
+      const filtered = state.leads.filter(lead => {
+        const matchStatus = state.leadFilter === 'all' || lead.status === state.leadFilter;
+        const matchQuery = !query ||
+          lead.name.toLowerCase().includes(query) ||
+          lead.city.toLowerCase().includes(query) ||
+          lead.phone.includes(query) ||
+          lead.role.toLowerCase().includes(query);
+        return matchStatus && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            Koi matching candidate lead nahi mili.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(lead => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-bold text-slate-900">${lead.name}</h3>
+                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">${lead.id}</span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  lead.status === 'Shortlisted' ? 'bg-emerald-100 text-emerald-700' :
+                  lead.status === 'Called' ? 'bg-amber-100 text-amber-700' :
+                  'bg-indigo-100 text-indigo-700'
+                }">${lead.status}</span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-indigo-700">${lead.role}</p>
+              <p class="mt-1 text-xs text-slate-600">
+                📞 ${lead.phone} · 📍 ${lead.city} · 💼 ${lead.experience} · 🎓 ${lead.qualification} · ⏱️ ${lead.joining}
+              </p>
+              <p class="mt-1 text-[11px] text-slate-500">
+                Languages: ${lead.languages.join(', ') || 'Not specified'} · Resume: ${lead.resume} · ${lead.createdAt}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select data-status-id="${lead.id}" class="lead-status-select rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700">
+                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Called" ${lead.status === 'Called' ? 'selected' : ''}>Called</option>
+                <option value="Shortlisted" ${lead.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+              </select>
+              <a href="tel:${lead.phone}" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">
+                Call
+              </a>
+              <a href="https://wa.me/91${lead.phone}?text=${encodeURIComponent('Hi ' + lead.name + ', regarding your application for ' + lead.role + ' at ' + state.brandName)}" target="_blank" rel="noopener noreferrer"
+                class="rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">
+                WhatsApp
+              </a>
+              <button type="button" data-delete-id="${lead.id}" class="delete-lead-btn rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-100">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.lead-status-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const id = sel.getAttribute('data-status-id');
+          const target = state.leads.find(l => l.id === id);
+          if (target) {
+            target.status = e.target.value;
+            saveState();
+            renderLeads();
+            showToast('Lead status updated');
+          }
+        });
+      });
+
+      document.querySelectorAll('.delete-lead-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-id');
+          state.leads = state.leads.filter(l => l.id !== id);
+          saveState();
+          renderBranding();
+          renderLeads();
+          showToast('Lead removed');
+        });
+      });
+    }
+
+    function switchView(nextView) {
+      state.view = nextView;
+      const cand = document.getElementById('candidateView');
+      const rec = document.getElementById('recruiterView');
+      const label = document.getElementById('viewToggleLabel');
+
+      if (nextView === 'recruiter') {
+        cand.classList.add('hidden');
+        rec.classList.remove('hidden');
+        label.textContent = 'Apply Page';
+        renderLeads();
+      } else {
+        rec.classList.add('hidden');
+        cand.classList.remove('hidden');
+        label.textContent = 'HR Leads';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exportCsv() {
+      if (state.leads.length === 0) {
+        showToast('Export karne ke liye koi lead nahi hai');
+        return;
+      }
+      const headers = ['Ref ID', 'Name', 'Phone', 'City', 'Role', 'Experience', 'Qualification', 'Joining', 'Languages', 'Resume', 'Status', 'Submitted At'];
+      const rows = state.leads.map(l => [
+        l.id, l.name, l.phone, l.city, l.role, l.experience, l.qualification, l.joining,
+        l.languages.join(' / '), l.resume, l.status, l.createdAt
+      ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','));
+
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'candidate_leads.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV downloaded');
+    }
+
+    // Event Listeners
+    document.getElementById('viewToggleBtn').addEventListener('click', () => {
+      switchView(state.view === 'candidate' ? 'recruiter' : 'candidate');
+    });
+
+    document.getElementById('backToFormBtn').addEventListener('click', () => switchView('candidate'));
+
+    document.querySelectorAll('.role-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.roleFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.role-filter-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        renderRoles();
+      });
+    });
+
+    document.querySelectorAll('.lead-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.leadFilter = btn.getAttribute('data-lead-filter');
+        document.querySelectorAll('.lead-filter-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('tab-inactive');
+        renderLeads();
+      });
+    });
+
+    document.getElementById('leadSearchInput').addEventListener('input', (e) => {
+      state.leadSearch = e.target.value;
+      renderLeads();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+    document.getElementById('addJobBtn').addEventListener('click', () => {
+      const title = document.getElementById('newJobTitle').value.trim();
+      const salary = document.getElementById('newJobSalary').value.trim() || 'As per Industry';
+      const shift = document.getElementById('newJobShift').value.trim() || 'Full Time · Day Shift';
+      if (title.length < 2) {
+        showToast('Job title likhein');
+        return;
+      }
+      state.roles.push({
+        id: 'custom-' + Date.now(),
+        category: 'Freshers',
+        title,
+        salary,
+        shift,
+        skills: ['Freshers & Experienced Welcome', 'Good Communication', 'Immediate Joining'],
+        badgeClass: 'bg-purple-50 text-purple-700'
+      });
+      saveState();
+      renderRoles();
+      document.getElementById('newJobTitle').value = '';
+      document.getElementById('newJobSalary').value = '';
+      document.getElementById('newJobShift').value = '';
+      showToast('New job added: ' + title);
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const nameVal = document.getElementById('brandNameInput').value.trim();
+      const sheetVal = document.getElementById('sheetWebhookInput').value.trim();
+      const waVal = document.getElementById('hrWhatsappInput').value.replace(/\D/g, '');
+      state.brandName = nameVal || 'Career Connect Official';
+      state.sheetWebhookUrl = sheetVal;
+      state.hrWhatsapp = waVal;
+      saveState();
+      renderBranding();
+      showToast('Settings saved');
+    });
+
+    document.getElementById('applyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const city = document.getElementById('city').value.trim();
+      const role = document.getElementById('roleSelect').value;
+      const experience = document.getElementById('experience').value;
+      const qualification = document.getElementById('qualification').value;
+      const joining = document.getElementById('joining').value;
+      const languages = Array.from(document.querySelectorAll('input[name="languages"]:checked')).map(cb => cb.value);
+      const fileInput = document.getElementById('resumeFile');
+      const resume = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : 'Not attached';
+
+      let valid = true;
+      document.getElementById('err-fullName').classList.toggle('hidden', fullName.length >= 2);
+      if (fullName.length < 2) valid = false;
+
+      document.getElementById('err-phone').classList.toggle('hidden', phone.length === 10);
+      if (phone.length !== 10) valid = false;
+
+      document.getElementById('err-city').classList.toggle('hidden', city.length >= 2);
+      if (city.length < 2) valid = false;
+
+      if (!valid) return;
+
+      const refId = 'REF-' + Math.floor(1000 + Math.random() * 9000);
+      const newLead = {
+        id: refId,
+        name: fullName,
+        phone,
+        city,
+        role,
+        experience,
+        qualification,
+        joining,
+        languages,
+        resume,
+        status: 'New',
+        createdAt: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.leads.unshift(newLead);
+      saveState();
+      renderBranding();
+
+      document.getElementById('applyForm').classList.add('hidden');
+      document.getElementById('submittedName').textContent = fullName;
+      document.getElementById('submittedRole').textContent = role;
+      document.getElementById('submittedRef').textContent = refId;
+
+      const waLink = document.getElementById('whatsappConfirmLink');
+      if (state.hrWhatsapp.length >= 10) {
+        const waMsg = [
+          '*New Job Application*',
+          'Ref: ' + refId,
+          'Name: ' + fullName,
+          'Phone: ' + phone,
+          'City: ' + city,
+          'Role: ' + role,
+          'Experience: ' + experience,
+          'Qualification: ' + qualification,
+          'Joining: ' + joining,
+          'Languages: ' + (languages.join(', ') || 'Not specified')
+        ].join('\n');
+        waLink.href = 'https://wa.me/' + state.hrWhatsapp + '?text=' + encodeURIComponent(waMsg);
+        waLink.classList.remove('hidden');
+      } else {
+        waLink.classList.add('hidden');
+      }
+
+      const deliveryNote = document.getElementById('emailDeliveryNote');
+      document.getElementById('successBox').classList.remove('hidden');
+      showToast('Application submitted!');
+
+      if (state.sheetWebhookUrl && state.sheetWebhookUrl.startsWith('https://')) {
+        deliveryNote.textContent = '· Syncing to HR...';
+        try {
+          await fetch(state.sheetWebhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              refId,
+              name: fullName,
+              phone,
+              city,
+              role,
+              experience,
+              qualification,
+              joining,
+              languages: languages.join(', ') || 'Not specified',
+              resume,
+              submittedAt: newLead.createdAt
+            })
+          });
+          deliveryNote.textContent = '· Application submitted to HR';
+        } catch (err) {
+          deliveryNote.textContent = '· Application saved';
+        }
+      } else {
+        deliveryNote.textContent = '· Application received';
+      }
+    });
+
+    document.getElementById('applyAnotherBtn').addEventListener('click', () => {
+      document.getElementById('applyForm').reset();
+      document.getElementById('successBox').classList.add('hidden');
+      document.getElementById('applyForm').classList.remove('hidden');
+    });
+
+    // Init
+    if (window.location.search.includes('hr=1')) {
+      const btn = document.getElementById('viewToggleBtn');
+      btn.classList.remove('hidden');
+      btn.classList.add('inline-flex');
+    }
+    loadState();
+    renderBranding();
+    renderRoles();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
